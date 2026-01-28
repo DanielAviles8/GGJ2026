@@ -2,17 +2,22 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.AI;
 
 public class MaskBehaviour : MonoBehaviour
 {
     [SerializeField] private InputActionsHolder _inputAcionsHolder;
     private GameInputActions _gameInputActions;
 
-    [SerializeField] private bool _maskOn;
+    [SerializeField] public static bool _maskOn;
 
+    //Efectos de luces
     [SerializeField] private Light _directionalLight;
     private Color _originalColor;
+    private float _originalIntensity;
 
+    //Instancia de la clase de las particulas
+    private SpawnPathParticles[] _allSpawnPathParticles;
 
     private void OnDestroy()
     {
@@ -24,6 +29,9 @@ public class MaskBehaviour : MonoBehaviour
         _maskOn = false;
 
         _originalColor = _directionalLight.color;
+        _originalIntensity = _directionalLight.intensity;
+
+        _allSpawnPathParticles = FindObjectsOfType<SpawnPathParticles>();
     }
     private void Prepare()
     {
@@ -32,17 +40,31 @@ public class MaskBehaviour : MonoBehaviour
     }
     public void ToggleMask(InputAction.CallbackContext ctx)
     {
+        if (WinCondition.AllKeysCollected) return;
         if(_maskOn)
         {
             _maskOn = false;
             _directionalLight.color = _originalColor;
-            Debug.Log("Quito mascara");
+            _directionalLight.intensity = _originalIntensity;
+
+            foreach (var spp in _allSpawnPathParticles)
+            {
+                if (spp != null)
+                    spp.ClearParticles();
+            }
         }
         else
         {
             _maskOn = true;
             _directionalLight.color = Color.red;
-            Debug.Log("Puso mascara");
+            _directionalLight.intensity = 10;
+
+            foreach (var spp in _allSpawnPathParticles)
+            {
+                if (spp != null)
+                    spp.DrawPath();
+            }
         }
     }
+    
 }

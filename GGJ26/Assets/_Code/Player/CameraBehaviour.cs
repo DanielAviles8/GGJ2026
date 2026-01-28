@@ -16,25 +16,37 @@ public class CameraBehaviour : MonoBehaviour
 
     [SerializeField] private Vector3 _targetPosition;
 
-    //[SerializeField] private ShakeData shakeData;
-    //public CameraShaker Shaker;
+    //Camera Shake
+    [SerializeField] private ShakeData shakeData;
+    public CameraShaker Shaker;
+    private bool _hasShaken = false;
+
     // Start is called before the first frame update
     void Start()
     {
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
-        //Shaker = GetComponent<CameraShaker>();
+        Shaker = GetComponent<CameraShaker>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        GameplayCamera(); 
+        GameplayCamera();
+        ShakeCamera();
     }
     public void GameplayCamera()
     {
         Vector3 targetPosition = _targetTransform.position + new Vector3(0f, _targetDistanceY, _targetDistanceZ);
 
         transform.position = Vector3.Lerp(transform.position, targetPosition, _lerpSpeed * Time.deltaTime);
-    } 
+    }
+    public void ShakeCamera()
+    {
+        if(WinCondition.AllKeysCollected && !_hasShaken)
+        {
+            CameraShakerHandler.Shake(shakeData);
+            _hasShaken = true;
+        }
+    }
 }
