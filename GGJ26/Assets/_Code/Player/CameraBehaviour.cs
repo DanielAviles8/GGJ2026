@@ -1,9 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
-using UnityEngine.UI;
-using UnityEngine.InputSystem;
 using FirstGearGames.SmoothCameraShaker;
 
 public class CameraBehaviour : MonoBehaviour
@@ -16,7 +13,7 @@ public class CameraBehaviour : MonoBehaviour
 
     [SerializeField] private Vector3 _targetPosition;
 
-    //Camera Shake
+    //Camera Shake variables
     [SerializeField] private ShakeData shakeData;
     public CameraShaker Shaker;
     private bool _hasShaken = false;
@@ -35,12 +32,14 @@ public class CameraBehaviour : MonoBehaviour
         GameplayCamera();
         ShakeCamera();
     }
+    //La camara sigue el Transform con un Lerp que hace una animacion pequeña para que no sea tan rigido el movimiento
     public void GameplayCamera()
     {
         Vector3 targetPosition = _targetTransform.position + new Vector3(0f, _targetDistanceY, _targetDistanceZ);
 
         transform.position = Vector3.Lerp(transform.position, targetPosition, _lerpSpeed * Time.deltaTime);
     }
+    //La camara tiembla cuando se recolectan todas las llaves, si quieren modificar sus valores, en la carpeta de ScriptableObjects hay un Scriptable con sus atributos
     public void ShakeCamera()
     {
         if(WinCondition.AllKeysCollected && !_hasShaken)

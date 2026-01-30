@@ -29,6 +29,7 @@ public class PropInteraction : MonoBehaviour
         _interact = false;
         _animator = GetComponent<Animator>();
     }
+    //Si el jugador esta cerca del prop(OnTriggerEnter) al presionar E el prop realiza la animacion y empieza la corrutina que hace que cambie el NavMesh
     private void InteractWithProp(InputAction.CallbackContext ctx)
     {
         if(_interact )
@@ -38,6 +39,7 @@ public class PropInteraction : MonoBehaviour
             StartCoroutine(UpdateNavMesh());
         }
     }
+    //El prop tiene dos colliders, el Trigger tiene que ser mas grande porque es con el que interactuara el player
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))

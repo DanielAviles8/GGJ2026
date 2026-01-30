@@ -48,6 +48,7 @@ public class PlayerMovementController : MonoBehaviour
         _inputActions = inputActionsHolder._GameInputActions;
         _inputActions.Enable();
     }
+    //Metodo con el que se mueve el player, aqui poner la animacion del jugador, puede ser ccuando cambie el inputVector (osea cuando se presione wasd) cambie de 0 a 1
     private void MovePLayer()
     {
         Vector3 horizontalVelocity =
@@ -57,6 +58,7 @@ public class PlayerMovementController : MonoBehaviour
 
         _characterController.Move((horizontalVelocity + gravity) * Time.deltaTime);
     }
+    //Aqui se setea el cursor del Mouse como el punto al cual el objeto player volteara
     void PlayerFacingTo()
     {
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
@@ -69,6 +71,7 @@ public class PlayerMovementController : MonoBehaviour
             LookAt(point);
         }
     }
+    //Aqui el objeto player voltea al punto donde este el mouse
     void LookAt(Vector3 lookPoint)
     {
         Vector3 heightCorrectoPoint = new Vector3(lookPoint.x, transform.position.y, lookPoint.z);

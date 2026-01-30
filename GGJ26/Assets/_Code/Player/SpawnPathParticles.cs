@@ -21,6 +21,7 @@ public class SpawnPathParticles : MonoBehaviour
         path = new NavMeshPath();
         _keyCollected = false;
     }
+    //Aqui se dibuja el camino desde el player hasta la Key, no se actualiza en tiempo real poke gasta muchos recursos y no pude resolverlo xd
     public void DrawPath()
     {
         if(_keyCollected == false)
@@ -45,7 +46,7 @@ public class SpawnPathParticles : MonoBehaviour
             }
         }
     }
-
+    //Aqui limpia las particulas
     public void ClearParticles()
     {
         foreach (var p in spawnedParticles)
@@ -54,6 +55,7 @@ public class SpawnPathParticles : MonoBehaviour
         spawnedParticles.Clear();
         
     }
+    //Aqui limpia las particulas una vez que se recogio la llave, aumenta el numero de llaves conseguidas que esta en el script de WinCondition y este objeto se descativa
     public void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
