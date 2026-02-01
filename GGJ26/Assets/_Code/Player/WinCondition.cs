@@ -43,4 +43,15 @@ public class WinCondition : MonoBehaviour
             }
         }
     }
+
+    public int getKeysToWin()
+    {
+        return KeysCollected;
+    }
+
+    public int getNeededKeysToWin()
+    {
+        return KeysNeededToWin;
+    }
+
 }

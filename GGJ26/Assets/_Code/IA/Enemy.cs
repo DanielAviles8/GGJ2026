@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,6 +9,7 @@ public class Enemy : MonoBehaviour
     public StateMachine stateMachine;
     public float Health;
     public static bool Death;
+    public GameObject gameOverCanvas;
 
     public float RandomMovementRange = 5f;
 
@@ -104,5 +106,18 @@ public class Enemy : MonoBehaviour
         stateMachine.AddTransition(wanderingState, chasingState, new FuncPredicate(() => isPlayerDetected == true));
         stateMachine.AddTransition(chasingState, wanderingState, new FuncPredicate(() => isPlayerDetected == false));
         stateMachine.SetState(wanderingState);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            GameOverScreen();
+        }
+    }
+
+    private void GameOverScreen()
+    {
+        gameOverCanvas.SetActive(true);
     }
 }
